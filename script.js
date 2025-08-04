@@ -5,14 +5,14 @@ function getComputerChoice(){
      if(random===1) {return "paper";}
      else { return "scissors";}
 }
-function getHumanChoice(){
-    const choice=prompt("Please Enter your choice!!!");
-    return choice;
-}
+//function getHumanChoice(){
+   // const choice=prompt("Please Enter your choice!!!");
+   // return choice;
+//}
 let humanScore=0;
 let computerScore=0;
-function playRound(){
-   let humanChoice=getHumanChoice();
+function playRound(humanChoice){
+   //let humanChoice=getHumanChoice();
    let human=humanChoice.toLowerCase();
    let computerChoice=getComputerChoice();
    let computer=computerChoice.toLowerCase();
@@ -25,4 +25,16 @@ function playRound(){
   else  {console.log("You Lose! Scissors beats Paper."); computerScore++;}
   return "";
 }
-console.log(playRound());
+/*function playGame(){
+    for(let i=0;i<5;i++){
+        playRound();
+    }
+    if(humanScore>computerScore) console.log("You Won "+ humanScore+" Out of 5 games!!! " );
+    if (computerScore>humanScore) console.log("You Lost "+ computerScore+" Out of 5 games!!! ");
+    else{ console.log("You are Tied With a Score of "+ computerScore);}
+    return "";
+}*/
+//console.log(playGame());
+document.getElementById('rock').addEventListener("click",()=>playRound('rock'));
+document.getElementById('paper').addEventListener("click",()=>playRound('paper'));
+document.getElementById('scissors').addEventListener("click",()=>playRound('scissors'));
